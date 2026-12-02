@@ -1,0 +1,4 @@
+# Replace the reserved placeholder with the exact deployed Render service origin before publishing.
+/api/*  https://replace-with-your-render-service.invalid/api/:splat  200
+/healthz  https://replace-with-your-render-service.invalid/healthz  200
+/readyz  https://replace-with-your-render-service.invalid/readyz  200

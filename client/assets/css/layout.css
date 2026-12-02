@@ -1,0 +1,291 @@
+/* ==========================================================================
+   JalDrishti Layout Shells
+   Layer 3 of 5: Public/citizen container + navbar shell, Admin sidebar shell
+   ========================================================================== */
+
+.jd-page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.jd-main {
+  flex: 1 0 auto;
+  padding-block: var(--jd-space-8);
+}
+
+.jd-container {
+  width: 100%;
+  max-width: var(--jd-container-max);
+  margin-inline: auto;
+  padding-inline: var(--jd-space-4);
+}
+
+@media (min-width: 768px) {
+  .jd-container {
+    padding-inline: var(--jd-space-6);
+  }
+}
+
+/* Sticky Top Navbar (Public & Citizen Shell) */
+.jd-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  min-height: var(--jd-navbar-height);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--jd-border);
+}
+
+.jd-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jd-space-4);
+  min-height: var(--jd-navbar-height);
+}
+
+.jd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jd-space-3);
+  color: var(--jd-ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--jd-text-lg);
+  letter-spacing: -0.02em;
+  min-height: 44px;
+}
+
+.jd-brand:hover {
+  color: var(--jd-ink);
+}
+
+.jd-brand-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.jd-brand-subtitle {
+  display: none;
+  font-size: var(--jd-text-xs);
+  font-weight: 500;
+  color: var(--jd-muted);
+  letter-spacing: 0;
+}
+
+@media (min-width: 576px) {
+  .jd-brand-subtitle {
+    display: block;
+  }
+}
+
+.jd-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jd-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 992px) {
+  .jd-nav-links {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--jd-space-1);
+  }
+}
+
+.jd-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jd-space-2);
+  padding: var(--jd-space-2) var(--jd-space-3);
+  min-height: 44px;
+  border-radius: var(--jd-radius-md);
+  color: var(--jd-ink-secondary);
+  font-size: var(--jd-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--jd-duration-fast) var(--jd-ease-out),
+    color var(--jd-duration-fast) var(--jd-ease-out);
+}
+
+.jd-nav-link:hover {
+  background-color: var(--jd-surface-subtle);
+  color: var(--jd-ink);
+}
+
+.jd-nav-link.is-active {
+  background-color: var(--jd-primary-soft);
+  color: var(--jd-primary-dark);
+  font-weight: 600;
+}
+
+.jd-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jd-space-2);
+}
+
+/* Public Footer */
+.jd-footer {
+  flex-shrink: 0;
+  background-color: var(--jd-surface);
+  border-top: 1px solid var(--jd-border);
+  padding-block: var(--jd-space-6);
+}
+
+/* ==========================================================================
+   Admin Shell: Fixed Left Sidebar (>=992px) + Offcanvas Drawer (<992px)
+   ========================================================================== */
+.jd-admin-shell {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--jd-canvas);
+}
+
+.jd-admin-sidebar {
+  width: var(--jd-sidebar-width);
+  background-color: var(--jd-surface);
+  border-right: 1px solid var(--jd-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+  .jd-admin-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+.jd-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--jd-space-4) var(--jd-space-5);
+  min-height: var(--jd-navbar-height);
+  border-bottom: 1px solid var(--jd-border);
+}
+
+.jd-sidebar-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--jd-space-4) var(--jd-space-3);
+}
+
+.jd-sidebar-section-label {
+  padding: var(--jd-space-2) var(--jd-space-3);
+  margin-top: var(--jd-space-3);
+  font-size: var(--jd-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jd-muted);
+}
+
+.jd-sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jd-space-1);
+}
+
+.jd-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jd-space-3);
+  padding: var(--jd-space-2) var(--jd-space-3);
+  min-height: 44px;
+  border-radius: var(--jd-radius-md);
+  color: var(--jd-ink-secondary);
+  font-size: var(--jd-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--jd-duration-fast) var(--jd-ease-out),
+    color var(--jd-duration-fast) var(--jd-ease-out);
+}
+
+.jd-sidebar-link:hover {
+  background-color: var(--jd-surface-subtle);
+  color: var(--jd-ink);
+}
+
+.jd-sidebar-link.is-active {
+  background-color: var(--jd-primary-soft);
+  color: var(--jd-primary-dark);
+  font-weight: 600;
+}
+
+.jd-sidebar-link-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jd-space-3);
+}
+
+.jd-sidebar-footer {
+  padding: var(--jd-space-4);
+  border-top: 1px solid var(--jd-border);
+  background-color: var(--jd-canvas);
+}
+
+.jd-sidebar-user {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.jd-sidebar-footer .jd-badge {
+  flex-shrink: 0;
+}
+
+.jd-admin-workspace {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jd-admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1010;
+  min-height: var(--jd-navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jd-space-4);
+  padding-inline: var(--jd-space-4);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--jd-border);
+}
+
+@media (min-width: 768px) {
+  .jd-admin-topbar {
+    padding-inline: var(--jd-space-6);
+  }
+}
+
+.jd-admin-main {
+  flex: 1 1 auto;
+  padding: var(--jd-space-6) var(--jd-space-4);
+}
+
+@media (min-width: 768px) {
+  .jd-admin-main {
+    padding: var(--jd-space-6);
+  }
+}

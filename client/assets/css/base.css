@@ -1,0 +1,138 @@
+/* ==========================================================================
+   JalDrishti Base Styles
+   Layer 2 of 5: Typography, focus states, accessibility, motion preferences
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jd-font-sans);
+  font-size: var(--jd-text-base);
+  line-height: 1.5;
+  color: var(--jd-ink);
+  background-color: var(--jd-canvas);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  color: var(--jd-ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1,
+.h1 {
+  font-size: clamp(1.75rem, 3vw, var(--jd-text-3xl));
+  line-height: 1.15;
+}
+
+h2,
+.h2 {
+  font-size: clamp(1.375rem, 2.2vw, var(--jd-text-2xl));
+}
+
+h3,
+.h3 {
+  font-size: var(--jd-text-xl);
+}
+
+p {
+  color: var(--jd-ink-secondary);
+}
+
+a {
+  color: var(--jd-primary);
+  transition: color var(--jd-duration-fast) var(--jd-ease-out);
+}
+
+a:hover {
+  color: var(--jd-primary-dark);
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--jd-primary);
+  outline-offset: 2px;
+}
+
+/* Skip to main content link for keyboard navigation */
+.jd-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--jd-space-3);
+  z-index: 1100;
+  padding: var(--jd-space-2) var(--jd-space-4);
+  background-color: var(--jd-ink);
+  color: var(--jd-surface);
+  border-radius: var(--jd-radius-md);
+  font-size: var(--jd-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jd-skip-link:focus {
+  left: var(--jd-space-4);
+}
+
+/* Typography Utilities */
+.jd-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.jd-mono {
+  font-family: var(--jd-font-mono);
+  font-size: 0.9em;
+}
+
+.jd-text-muted {
+  color: var(--jd-muted);
+}
+
+.jd-text-xs {
+  font-size: var(--jd-text-xs);
+}
+
+.jd-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jd-space-2);
+  font-size: var(--jd-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jd-primary-dark);
+}
+
+/* Respect reduced motion across all transitions & animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important; /* Overrides all motion when user requests reduced motion */
+    animation-iteration-count: 1 !important; /* Prevents looping shimmer/pulse animations */
+    transition-duration: 0.01ms !important; /* Disables hover/drawer transitions cleanly */
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complaint Details – JalDrishti</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/pages.css" />
+  </head>
+  <body class="jd-page-shell">
+    <a class="jd-skip-link" href="#main-content">Skip to complaint details</a>
+    <div id="jd-navbar-mount"></div>
+    <main id="main-content" class="jd-main">
+      <div class="jd-container">
+        <a href="/my-reports.html" class="jd-btn jd-btn-outline jd-btn-sm mb-3">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to my complaints
+        </a>
+        <div id="jd-issue-loading" class="jd-card p-4" role="status" aria-live="polite">
+          <span class="jd-skeleton jd-skeleton-md w-50 d-block mb-3"></span>
+          <span class="jd-skeleton jd-skeleton-md w-100 d-block"></span>
+          <span class="visually-hidden">Loading complaint details…</span>
+        </div>
+        <div
+          id="jd-issue-error"
+          class="alert alert-danger d-none"
+          role="alert"
+          aria-live="polite"
+        ></div>
+        <div id="jd-issue-content" class="d-none">
+          <header class="jd-page-heading">
+            <div class="jd-section-label mb-2">Complaint details</div>
+            <h1 id="jd-issue-title" class="h3 mb-2"></h1>
+            <p id="jd-issue-ticket" class="jd-text-muted"></p>
+          </header>
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <section class="jd-card p-4 h-100" aria-labelledby="jd-issue-information-heading">
+                <h2 id="jd-issue-information-heading" class="jd-card-title mb-3">
+                  Report information
+                </h2>
+                <dl id="jd-issue-information" class="row mb-0"></dl>
+                <div id="jd-issue-description" class="mt-4"></div>
+                <div id="jd-issue-images" class="row g-2 mt-2" aria-label="Complaint images"></div>
+              </section>
+            </div>
+            <div class="col-lg-5">
+              <section class="jd-card p-4 h-100" aria-labelledby="jd-issue-history-heading">
+                <h2 id="jd-issue-history-heading" class="jd-card-title mb-3">Status history</h2>
+                <div id="jd-issue-history" aria-live="polite"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="/js/pages/issue-details.js"></script>
+  </body>
+</html>

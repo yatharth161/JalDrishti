@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JalDrishti | Water Services Portal</title>
+    <meta
+      name="description"
+      content="Report local water issues and follow their progress through the JalDrishti citizen portal."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/pages.css" />
+  </head>
+  <body class="jd-page-shell">
+    <a class="jd-skip-link" href="#main-content">Skip to main content</a>
+    <div class="jd-government-strip">
+      <div class="jd-container">
+        <span>Official civic water services portal</span>
+        <span>Accessible services for every ward</span>
+      </div>
+    </div>
+    <div id="jd-navbar-mount"></div>
+
+    <main id="main-content" class="jd-main">
+      <div class="jd-container">
+        <section class="jd-portal-hero" aria-labelledby="portal-heading">
+          <div class="jd-section-label mb-3">JalDrishti · Community Water Services</div>
+          <h1 id="portal-heading">Water concerns deserve clear answers.</h1>
+          <p>
+            Report water service issues in your area and follow progress through a shared,
+            transparent civic process.
+          </p>
+        </section>
+
+        <section class="py-5" aria-labelledby="choose-portal-heading">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <div>
+              <div class="jd-section-label mb-2">Choose a portal</div>
+              <h2 id="choose-portal-heading" class="h4 mb-0">How would you like to continue?</h2>
+            </div>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <article class="jd-portal-choice">
+                <div class="jd-portal-choice-icon" aria-hidden="true">
+                  <i class="bi bi-person-lines-fill"></i>
+                </div>
+                <div class="jd-section-label mb-2">Citizen portal</div>
+                <h2>Report and track a water issue</h2>
+                <p>
+                  Submit a local complaint, add location details, and review updates to your
+                  reports.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="/login.html" class="jd-btn jd-btn-primary">
+                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                    <span>Citizen sign in</span>
+                  </a>
+                  <a href="/register.html" class="jd-btn jd-btn-outline">Create an account</a>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="jd-portal-choice jd-portal-choice-admin">
+                <div class="jd-portal-choice-icon" aria-hidden="true">
+                  <i class="bi bi-building-gear"></i>
+                </div>
+                <div class="jd-section-label mb-2">Administration portal</div>
+                <h2>Manage civic service operations</h2>
+                <p>
+                  Authorized municipal staff can access account administration and available tools.
+                </p>
+                <a href="/admin/login.html" class="jd-btn jd-btn-outline">
+                  <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                  <span>Administrator sign in</span>
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="pb-5" aria-labelledby="service-note-heading">
+          <div class="jd-data-note">
+            <h2 id="service-note-heading" class="h6 mb-1">Using JalDrishti</h2>
+            <p class="small mb-0">
+              Sign in to submit and track a complaint. Account access is protected; administrator
+              accounts are provisioned by authorized staff.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="jd-footer">
+      <div class="jd-container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="small jd-text-muted">JalDrishti · Community Water Services</div>
+        <div class="d-flex flex-wrap align-items-center gap-3 small">
+          <a href="/login.html">Citizen portal</a>
+          <a href="/admin/login.html">Administration portal</a>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="/js/pages/home.js"></script>
+  </body>
+</html>

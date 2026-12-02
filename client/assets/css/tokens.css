@@ -1,0 +1,116 @@
+/* ==========================================================================
+   JalDrishti Design Tokens & Bootstrap 5 Variable Overrides
+   Layer 1 of 5: tokens.css -> base.css -> layout.css -> components.css -> pages.css
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --jd-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --jd-font-mono:
+    ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Type Scale (12 / 14 / 16 / 18 / 24 / 32 / 44 px) */
+  --jd-text-xs: 0.75rem;
+  --jd-text-sm: 0.875rem;
+  --jd-text-base: 1rem;
+  --jd-text-lg: 1.125rem;
+  --jd-text-xl: 1.5rem;
+  --jd-text-2xl: 2rem;
+  --jd-text-3xl: 2.75rem;
+
+  /* Brand & Ink Palette */
+  --jd-ink: #243746;
+  --jd-ink-secondary: #364d5c;
+  --jd-muted: #526876;
+  --jd-primary: #087e83;
+  --jd-primary-rgb: 8, 126, 131;
+  --jd-primary-dark: #06666a;
+  --jd-primary-soft: #e4f2f2;
+  --jd-primary-border: #b7dada;
+
+  /* Surfaces & Borders */
+  --jd-surface: #ffffff;
+  --jd-canvas: #f2f6f8;
+  --jd-surface-subtle: #eaf0f3;
+  --jd-border: #d7e1e6;
+  --jd-border-strong: #bccbd3;
+
+  /* Semantic: Severity */
+  --jd-sev-low: #2e9e6b;
+  --jd-sev-low-bg: #eaf7f1;
+  --jd-sev-low-ink: #1b6946;
+  --jd-sev-medium: #e0a100;
+  --jd-sev-medium-bg: #fef7e0;
+  --jd-sev-medium-ink: #7d5600;
+  --jd-sev-high: #d6453d;
+  --jd-sev-high-bg: #fdeceb;
+  --jd-sev-high-ink: #992620;
+
+  /* Semantic: Status */
+  --jd-status-pending: #6b7a8c;
+  --jd-status-pending-bg: #eef2f6;
+  --jd-status-pending-ink: #435060;
+  --jd-status-progress: #2f6fde;
+  --jd-status-progress-bg: #eaf1fd;
+  --jd-status-progress-ink: #1c4ea6;
+  --jd-status-resolved: #2e9e6b;
+  --jd-status-resolved-bg: #eaf7f1;
+  --jd-status-resolved-ink: #1b6946;
+
+  /* 4-px Base Spacing Scale */
+  --jd-space-1: 0.25rem; /* 4px */
+  --jd-space-2: 0.5rem; /* 8px */
+  --jd-space-3: 0.75rem; /* 12px */
+  --jd-space-4: 1rem; /* 16px */
+  --jd-space-5: 1.25rem; /* 20px */
+  --jd-space-6: 1.5rem; /* 24px */
+  --jd-space-8: 2rem; /* 32px */
+  --jd-space-10: 2.5rem; /* 40px */
+  --jd-space-12: 3rem; /* 48px */
+  --jd-space-16: 4rem; /* 64px */
+
+  /* Shape & Radii */
+  --jd-radius-sm: 6px;
+  --jd-radius-md: 8px;
+  --jd-radius-lg: 10px;
+  --jd-radius-xl: 14px;
+  --jd-radius-pill: 9999px;
+
+  /* Elevation (1-px border first, soft layered shadow second) */
+  --jd-shadow-xs: 0 1px 2px rgba(11, 31, 42, 0.04);
+  --jd-shadow-sm: 0 1px 3px rgba(11, 31, 42, 0.06), 0 1px 2px rgba(11, 31, 42, 0.04);
+  --jd-shadow-md: 0 6px 18px rgba(11, 31, 42, 0.07), 0 2px 6px rgba(11, 31, 42, 0.04);
+
+  /* Layout Dimensions */
+  --jd-container-max: 1200px;
+  --jd-navbar-height: 64px;
+  --jd-sidebar-width: 260px;
+
+  /* Motion */
+  --jd-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --jd-duration-fast: 150ms;
+  --jd-duration-base: 220ms;
+
+  /* Bootstrap 5 Theme Variable Overrides */
+  --bs-primary: var(--jd-primary);
+  --bs-primary-rgb: var(--jd-primary-rgb);
+  --bs-secondary: var(--jd-muted);
+  --bs-success: var(--jd-sev-low);
+  --bs-warning: var(--jd-sev-medium);
+  --bs-danger: var(--jd-sev-high);
+  --bs-body-bg: var(--jd-canvas);
+  --bs-body-color: var(--jd-ink);
+  --bs-body-font-family: var(--jd-font-sans);
+  --bs-body-font-size: var(--jd-text-base);
+  --bs-body-line-height: 1.5;
+  --bs-border-color: var(--jd-border);
+  --bs-border-radius: var(--jd-radius-md);
+  --bs-border-radius-sm: var(--jd-radius-sm);
+  --bs-border-radius-lg: var(--jd-radius-lg);
+  --bs-link-color: var(--jd-primary);
+  --bs-link-color-rgb: var(--jd-primary-rgb);
+  --bs-link-hover-color: var(--jd-primary-dark);
+  --bs-focus-ring-color: rgba(14, 124, 134, 0.25);
+  --bs-form-invalid-color: var(--jd-sev-high-ink);
+  --bs-form-invalid-border-color: var(--jd-sev-high);
+}

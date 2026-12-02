@@ -1,0 +1,29 @@
+{
+  "name": "jaldrishti",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JalDrishti – Community Water Issue Mapper (monorepo root)",
+  "type": "module",
+  "workspaces": [
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=server run dev",
+    "start": "npm --workspace=server run start",
+    "seed:admin": "npm --workspace=server run seed:admin",
+    "seed:wards": "npm --workspace=server run seed:wards",
+    "seed:demo": "npm --workspace=server run seed:demo",
+    "test": "npm --workspace=server run test",
+    "lint": "eslint server/src server/scripts client/js",
+    "lint:fix": "eslint --fix server/src server/scripts client/js",
+    "format": "prettier --write \"server/**/*.js\" \"client/**/*.{html,css,js}\"",
+    "format:check": "prettier --check \"server/**/*.js\" \"client/**/*.{html,css,js}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3"
+  }
+}

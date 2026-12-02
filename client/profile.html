@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile – JalDrishti</title>
+    <meta
+      name="description"
+      content="Manage your JalDrishti profile, optional ward preference, and account password."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/assets/css/tokens.css" />
+    <link rel="stylesheet" href="/assets/css/base.css" />
+    <link rel="stylesheet" href="/assets/css/layout.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/pages.css" />
+  </head>
+  <body class="jd-page-shell">
+    <a class="jd-skip-link" href="#main-content">Skip to profile settings</a>
+
+    <div id="jd-navbar-mount"></div>
+
+    <main id="main-content" class="jd-main">
+      <div class="jd-container">
+        <div
+          id="jd-profile-skeleton"
+          class="jd-card p-4"
+          aria-busy="true"
+          aria-label="Loading profile"
+        >
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span class="jd-skeleton jd-avatar-badge"></span>
+            <div class="flex-grow-1">
+              <span class="jd-skeleton jd-skeleton-md w-25 mb-2"></span>
+              <span class="jd-skeleton jd-skeleton-sm w-50"></span>
+            </div>
+          </div>
+          <span class="jd-skeleton jd-skeleton-md w-100 mb-3"></span>
+          <span class="jd-skeleton jd-skeleton-md w-75"></span>
+        </div>
+
+        <div id="jd-profile-content" class="d-none">
+          <section class="jd-card mb-4" aria-labelledby="profile-header-name">
+            <div class="jd-card-body">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div id="jd-profile-initials" class="jd-avatar-badge" aria-hidden="true">JD</div>
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                      <h1 id="profile-header-name" class="h4 mb-0">Account Profile</h1>
+                      <span id="jd-profile-role-badge" class="jd-badge jd-badge-primary">
+                        Citizen
+                      </span>
+                      <span id="jd-profile-status-badge" class="jd-badge jd-badge-status-resolved">
+                        Active
+                      </span>
+                    </div>
+                    <div id="jd-profile-email" class="small jd-text-muted"></div>
+                    <div id="jd-profile-meta" class="jd-text-xs jd-text-muted mt-1"></div>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <a
+                    id="jd-profile-admin-link"
+                    href="/admin/index.html"
+                    class="jd-btn jd-btn-outline jd-btn-sm d-none"
+                  >
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    <span>Admin Console</span>
+                  </a>
+                  <button
+                    type="button"
+                    id="jd-profile-logout-btn"
+                    class="jd-btn jd-btn-outline jd-btn-sm"
+                  >
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <section class="jd-card h-100" aria-labelledby="profile-details-heading">
+                <div class="jd-card-header">
+                  <h2 id="profile-details-heading" class="jd-card-title">Personal Information</h2>
+                </div>
+                <div class="jd-card-body">
+                  <div
+                    id="jd-profile-alert"
+                    class="alert d-none"
+                    role="alert"
+                    aria-live="polite"
+                  ></div>
+
+                  <form id="jd-profile-form" novalidate>
+                    <div class="mb-3">
+                      <label for="prof-email-readonly" class="form-label fw-medium">Email</label>
+                      <input
+                        type="email"
+                        id="prof-email-readonly"
+                        class="form-control"
+                        disabled
+                        readonly
+                      />
+                      <div class="form-text">Email cannot be changed after registration.</div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="prof-name" class="form-label fw-medium">Full name</label>
+                      <input
+                        type="text"
+                        id="prof-name"
+                        name="name"
+                        class="form-control"
+                        minlength="2"
+                        maxlength="60"
+                        required
+                      />
+                      <div class="invalid-feedback" data-error-for="name"></div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="prof-phone" class="form-label fw-medium">
+                        Phone number <span class="jd-text-muted fw-normal">(optional)</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="prof-phone"
+                        name="phone"
+                        class="form-control"
+                        placeholder="+91 98765 43210"
+                      />
+                      <div class="invalid-feedback" data-error-for="phone"></div>
+                    </div>
+
+                    <div class="mb-4">
+                      <label for="prof-ward" class="form-label fw-medium">
+                        Home ward <span class="jd-text-muted fw-normal">(optional)</span>
+                      </label>
+                      <select id="prof-ward" name="wardId" class="form-select">
+                        <option value="">Not specified</option>
+                      </select>
+                      <div class="invalid-feedback" data-error-for="wardId"></div>
+                    </div>
+
+                    <button type="submit" id="jd-profile-submit" class="jd-btn jd-btn-primary">
+                      <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                      <span>Save Changes</span>
+                    </button>
+                  </form>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-lg-6">
+              <section class="jd-card h-100" aria-labelledby="password-heading">
+                <div class="jd-card-header">
+                  <h2 id="password-heading" class="jd-card-title">Change Password</h2>
+                </div>
+                <div class="jd-card-body">
+                  <div
+                    id="jd-password-alert"
+                    class="alert d-none"
+                    role="alert"
+                    aria-live="polite"
+                  ></div>
+
+                  <form id="jd-password-form" novalidate>
+                    <div class="mb-3">
+                      <label for="pw-current" class="form-label fw-medium">Current password</label>
+                      <div class="jd-password-group">
+                        <input
+                          type="password"
+                          id="pw-current"
+                          name="currentPassword"
+                          class="form-control"
+                          autocomplete="current-password"
+                          required
+                        />
+                        <button
+                          type="button"
+                          class="jd-password-toggle"
+                          data-password-toggle
+                          data-target="#pw-current"
+                          aria-label="Show password"
+                          aria-pressed="false"
+                        >
+                          <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <div class="invalid-feedback d-block" data-error-for="currentPassword"></div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="pw-new" class="form-label fw-medium">New password</label>
+                      <div class="jd-password-group">
+                        <input
+                          type="password"
+                          id="pw-new"
+                          name="newPassword"
+                          class="form-control"
+                          autocomplete="new-password"
+                          minlength="8"
+                          maxlength="72"
+                          required
+                        />
+                        <button
+                          type="button"
+                          class="jd-password-toggle"
+                          data-password-toggle
+                          data-target="#pw-new"
+                          aria-label="Show password"
+                          aria-pressed="false"
+                        >
+                          <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <div class="invalid-feedback d-block" data-error-for="newPassword"></div>
+                      <div class="form-text">
+                        8–72 characters, including at least one letter and one number.
+                      </div>
+                    </div>
+
+                    <div class="mb-4">
+                      <label for="pw-confirm" class="form-label fw-medium"
+                        >Confirm new password</label
+                      >
+                      <div class="jd-password-group">
+                        <input
+                          type="password"
+                          id="pw-confirm"
+                          name="confirmNewPassword"
+                          class="form-control"
+                          autocomplete="new-password"
+                          required
+                        />
+                        <button
+                          type="button"
+                          class="jd-password-toggle"
+                          data-password-toggle
+                          data-target="#pw-confirm"
+                          aria-label="Show password"
+                          aria-pressed="false"
+                        >
+                          <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <div
+                        class="invalid-feedback d-block"
+                        data-error-for="confirmNewPassword"
+                      ></div>
+                    </div>
+
+                    <button type="submit" id="jd-password-submit" class="jd-btn jd-btn-outline">
+                      <i class="bi bi-key" aria-hidden="true"></i>
+                      <span>Update Password</span>
+                    </button>
+                  </form>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="jd-footer">
+      <div class="jd-container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="small jd-text-muted">JalDrishti – Community Water Issue Mapper</div>
+        <div class="d-flex align-items-center gap-3 small">
+          <a href="/index.html">Home</a>
+          <a href="/index.html">Citizen portal</a>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="/js/pages/profile.js"></script>
+  </body>
+</html>
